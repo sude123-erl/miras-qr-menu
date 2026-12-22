@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MİRAS · QR Kod</title>
+  <meta name="theme-color" content="#2F4A3B">
+  <style>
+    :root {
+      --green-deep: #243B2E;
+      --green-main: #2F4A3B;
+      --cream-warm: #EDE5D3;
+      --gold-light: #C9A96B;
+      --font-serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background: radial-gradient(circle at 50% 25%, #345241 0%, var(--green-main) 55%, var(--green-deep) 100%);
+      color: var(--cream-warm);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .qr-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--green-main);
+      border: 1px solid rgba(201, 169, 107, 0.55);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 20px 55px rgba(10, 20, 14, 0.45);
+    }
+
+    .qr-card-inner {
+      border: 1px solid rgba(201, 169, 107, 0.25);
+      border-radius: 14px;
+      padding: 28px 22px 24px;
+      text-align: center;
+    }
+
+    .tulip {
+      width: 24px;
+      display: block;
+      margin: 0 auto 8px;
+      filter: brightness(0) invert(0.92);
+    }
+
+    .brand {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 28px;
+      letter-spacing: 0.34em;
+      text-indent: 0.34em;
+      color: #F6F1E6;
+      margin: 0 0 8px;
+    }
+
+    .rule {
+      width: 86px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      margin: 0 auto 10px;
+    }
+
+    .slogan {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      color: var(--gold-light);
+      margin: 0 0 22px;
+    }
+
+    .qr-box {
+      display: inline-flex;
+      padding: 16px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      margin-bottom: 18px;
+    }
+
+    .qr-box canvas {
+      width: 240px;
+      height: 240px;
+      display: block;
+    }
+
+    .cta-tr {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      color: #F6F1E6;
+      margin: 0 0 3px;
+    }
+
+    .cta-en {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 12.5px;
+      color: rgba(237, 229, 211, 0.78);
+      margin: 0;
+    }
+
+    .actions {
+      width: 100%;
+      max-width: 390px;
+      margin-top: 16px;
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(201, 169, 107, 0.45);
+      background: rgba(36, 59, 46, 0.75);
+      color: var(--cream-warm);
+      transition: background 0.18s, border-color 0.18s;
+    }
+
+    .btn:hover {
+      background: rgba(201, 169, 107, 0.2);
+      border-color: var(--gold-light);
+    }
+
+    .btn-primary {
+      background: var(--gold-light);
+      color: var(--green-deep);
+      border-color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #D7BA80;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        padding: 0;
+      }
+      .qr-card {
+        box-shadow: none;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .actions {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="qr-card">
+    <div class="qr-card-inner">
+      <img class="tulip" src="assets/tulip-icon.png" alt="MİRAS">
+      <h1 class="brand">M İ R A S</h1>
+      <div class="rule"></div>
+      <p class="slogan">KÖKLERİMİZDEN GELEN LEZZET</p>
+
+      <div class="qr-box">
+        <canvas id="qrCanvas" width="1200" height="1200" aria-label="MİRAS Menü QR Kodu"></canvas>
+      </div>
+
+      <p class="cta-tr">Menüyü Görüntülemek İçin Okutun</p>
+      <p class="cta-en">Scan to View the Menu</p>
+    </div>
+  </main>
+
+  <div class="actions">
+    <a href="index.html" class="btn btn-primary">&larr; Menüye Dön</a>
+    <button type="button" id="downloadPngBtn" class="btn">PNG İndir</button>
+    <button type="button" id="printBtn" class="btn">Yazdır</button>
+  </div>
+
+  <script src="js/qrcode-lib.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const canvas = document.getElementById("qrCanvas");
+      const DEFAULT_URL = "https://mirasayvalik.net/menu";
+
+      function drawQR(targetUrl) {
+        const url = (targetUrl || "").trim() || DEFAULT_URL;
+        const qr = window.QRCodeGen.encode(url, "H");
+        const ctx = canvas.getContext("2d");
+        const sizePx = 1200;
+        const margin = 4;
+        const cell = sizePx / (qr.size + margin * 2);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, sizePx, sizePx);
+
+        ctx.fillStyle = "#2F4A3B";
+        for (let y = 0; y < qr.size; y++) {
+          for (let x = 0; x < qr.size; x++) {
+            if (qr.modules[y][x]) {
+              const px = (x + margin) * cell;
+              const py = (y + margin) * cell;
+              ctx.fillRect(Math.floor(px), Math.floor(py), Math.ceil(cell), Math.ceil(cell));
+            }
+          }
+        }
+      }
+
+      async function init() {
+        if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+          try {
+            const res = await fetch("/api/menu-url", { cache: "no-store" });
+            if (res.ok) {
+              const info = await res.json();
+              if (info && info.menuUrl) {
+                drawQR(info.menuUrl);
+                return;
+              }
+            }
+          } catch (_) {}
+          drawQR(new URL("index.html", window.location.href).href);
+          return;
+        }
+        drawQR(DEFAULT_URL);
+      }
+
+      document.getElementById("downloadPngBtn").addEventListener("click", () => {
+        const a = document.createElement("a");
+        a.download = "miras-qr-kod.png";
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+      });
+
+      document.getElementById("printBtn").addEventListener("click", () => {
+        window.print();
+      });
+
+      init();
+    })();
+  </script>
+</body>
+</html>

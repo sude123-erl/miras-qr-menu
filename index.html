@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MİRAS · Köklerimizden Gelen Lezzet | Dijital QR Menü</title>
+  <meta name="description" content="MİRAS Anadolu Mutfağı · Fine Dining · À La Carte — Kış Menüsü 2026–2027 Dijital QR Menü">
+  <meta name="theme-color" content="#2F4A3B">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="lang-both curr-both">
+
+  <!-- Kapak / Hero -->
+  <header class="hero" id="top">
+    <div class="hero-frame">
+      <div class="hero-top-actions">
+        <a href="qr-kod.html" class="hero-qr-link" title="QR Kod">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+            <path d="M14 14h3v3h-3zM20 14h1v4h-4v-1M14 20h4v1"></path>
+          </svg>
+          <span class="lang-tr-only">QR Kod</span>
+          <span class="lang-en-only">QR Code</span>
+        </a>
+      </div>
+
+      <div class="hero-logo-wrap">
+        <img src="assets/logo-cover.png" alt="MİRAS Amblemi">
+      </div>
+      <h1 class="hero-brand">M İ R A S</h1>
+      <div class="hero-rule"></div>
+      <p class="hero-slogan-tr lang-tr-only">KÖKLERİMİZDEN GELEN LEZZET</p>
+      <p class="hero-slogan-en lang-en-only">The Taste of Our Roots</p>
+      <p class="hero-meta">ANADOLU MUTFAĞI · FINE DINING · À LA CARTE</p>
+      <p class="hero-season">
+        <span class="lang-tr-only">KIŞ MENÜSÜ 2026–2027</span>
+        <span class="lang-en-only">WINTER MENU 2026–2027</span>
+      </p>
+
+      <div class="hero-cta-row">
+        <a href="#tadim-menusu" class="hero-btn hero-btn-primary">
+          <span class="lang-tr-only">Menüyü Keşfet</span>
+          <span class="lang-en-only">Explore Menu</span>
+        </a>
+        <a href="#hikayemiz" class="hero-btn hero-btn-ghost">
+          <span class="lang-tr-only">Hikâyemiz</span>
+          <span class="lang-en-only">Our Story</span>
+        </a>
+        <a href="#bilgilendirme" class="hero-btn hero-btn-ghost">
+          <span class="lang-tr-only">Alerjen &amp; İletişim</span>
+          <span class="lang-en-only">Allergens &amp; Info</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Yapışkan Kontrol Çubuğu (Arama, Dil, Para Birimi, Filtreler, Kategoriler) -->
+  <nav class="sticky-controls" aria-label="Menü Kontrolleri">
+    <div class="controls-inner">
+      <div class="controls-top-row">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Yemek, malzeme, şarap ara / Search..."
+            autocomplete="off"
+          >
+          <button type="button" id="searchClear" class="search-clear" aria-label="Aramayı temizle">&times;</button>
+        </div>
+
+        <div class="toggle-group" role="group" aria-label="Dil Seçimi">
+          <button type="button" class="toggle-btn active" data-lang="both">TR/EN</button>
+          <button type="button" class="toggle-btn" data-lang="tr">TR</button>
+          <button type="button" class="toggle-btn" data-lang="en">EN</button>
+        </div>
+
+        <div class="toggle-group" role="group" aria-label="Para Birimi">
+          <button type="button" class="toggle-btn active" data-curr="both">₺ · $</button>
+          <button type="button" class="toggle-btn" data-curr="try">₺</button>
+          <button type="button" class="toggle-btn" data-curr="usd">$</button>
+        </div>
+      </div>
+
+      <div class="filters-row">
+        <button type="button" class="filter-chip active" data-filter="all">
+          <span class="lang-tr-only">Tümü</span>
+          <span class="lang-en-only">All</span>
+        </button>
+        <button type="button" class="filter-chip" data-filter="signature">
+          <span class="chip-diamond">◆</span>
+          <span class="lang-tr-only">Şefin İmzası</span>
+          <span class="lang-en-only">Signature</span>
+        </button>
+        <button type="button" class="filter-chip" data-filter="V">
+          <strong>V</strong>
+          <span class="lang-tr-only">Vejetaryen</span>
+          <span class="lang-en-only">Vegetarian</span>
+        </button>
+        <button type="button" class="filter-chip" data-filter="VG">
+          <strong>VG</strong>
+          <span>Vegan</span>
+        </button>
+
+        <button type="button" id="openCategoriesBtn" class="cat-drawer-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span class="lang-tr-only">Bölümler</span>
+          <span class="lang-en-only">Sections</span>
+        </button>
+      </div>
+
+      <div class="cat-nav" id="catNav" role="navigation" aria-label="Menü Kategorileri"></div>
+    </div>
+  </nav>
+
+  <!-- Ana Menü İçeriği -->
+  <main class="container">
+    <div id="resultsBanner" class="results-banner">
+      <span id="resultsText"></span>
+      <button type="button" id="resetFiltersBtn" class="results-reset">Temizle / Reset</button>
+    </div>
+
+    <div id="emptyState" class="empty-state">
+      <h3>Sonuç bulunamadı / No items found</h3>
+      <p>Arama kelimenizi veya filtre seçiminizi değiştirmeyi deneyin.</p>
+      <button type="button" id="emptyResetBtn" class="results-reset">Tüm Menüyü Göster / Show Full Menu</button>
+    </div>
+
+    <div id="menuMount"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div>M İ R A S · KÖKLERİMİZDEN GELEN LEZZET · KIŞ MENÜSÜ 2026–2027</div>
+    <div style="margin-top: 8px;">
+      <a href="qr-kod.html">QR Kod &rarr;</a>
+    </div>
+  </footer>
+
+  <!-- Bölümler Hızlı Erişim Çekmecesi -->
+  <div id="catModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="catModalTitle">
+    <div class="drawer-card">
+      <div class="drawer-header">
+        <h3 id="catModalTitle">Menü Bölümleri / Sections</h3>
+        <button type="button" class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <div id="drawerGrid" class="drawer-grid"></div>
+    </div>
+  </div>
+
+  <!-- İmza Tabak Fotoğraf Büyütücü -->
+  <div id="photoModal" class="modal-backdrop center" role="dialog" aria-modal="true" aria-label="Tabak Fotoğrafı">
+    <div class="lightbox-card">
+      <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+        <button type="button" class="modal-close" data-close-modal>&times;</button>
+      </div>
+      <img id="lightboxImg" src="" alt="">
+      <h4 id="lightboxTitle" class="lightbox-caption"></h4>
+      <p id="lightboxSub" class="lightbox-sub"></p>
+    </div>
+  </div>
+
+  <button type="button" id="backTopBtn" class="back-top" aria-label="Yukarı çık">&uarr;</button>
+
+  <script src="js/menu-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
